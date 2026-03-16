@@ -986,7 +986,7 @@ void FFDWindow::on_save_profile_button_clicked()
 
 void FFDWindow::clean_effect_grid()
 {
-//	effect_create_grid.remove_column(3);
+	effect_create_grid.remove_column(3);
 	effect_create_grid.remove_column(2);
 	effect_create_grid.remove_column(1);
 	effect_create_grid.remove_column(0);
@@ -1106,17 +1106,29 @@ void FFDWindow::on_condition_button_clicked()
 	effect_create_grid.attach(delay,1,4,1,1);
 	effect_create_grid.attach(right_sat_label,0,5,1,1);
 	effect_create_grid.attach(right_sat_0,1,5,1,1);
+	effect_create_grid.attach(right_sat_1,2,5,1,1);
+	effect_create_grid.attach(right_sat_2,3,5,1,1);
 	effect_create_grid.attach(left_sat_label,0,6,1,1);
 	effect_create_grid.attach(left_sat_0,1,6,1,1);
+	effect_create_grid.attach(left_sat_1,2,6,1,1);
+	effect_create_grid.attach(left_sat_2,3,6,1,1);
 	effect_create_grid.attach(right_coeff_label,0,7,1,1);
 	effect_create_grid.attach(right_coeff_0,1,7,1,1);
+	effect_create_grid.attach(right_coeff_1,2,7,1,1);
+	effect_create_grid.attach(right_coeff_2,3,7,1,1);
 	effect_create_grid.attach(left_coeff_label,0,8,1,1);
 	effect_create_grid.attach(left_coeff_0,1,8,1,1);
+	effect_create_grid.attach(left_coeff_1,2,8,1,1);
+	effect_create_grid.attach(left_coeff_2,3,8,1,1);
 	effect_create_grid.attach(deadband_label,0,9,1,1);
 	effect_create_grid.attach(deadband_0,1,9,1,1);
+	effect_create_grid.attach(deadband_1,2,9,1,1);
+	effect_create_grid.attach(deadband_2,3,9,1,1);
 	effect_create_grid.attach(center_label,0,10,1,1);
 	effect_create_grid.attach(center_0,1,10,1,1);
-	effect_create_grid.attach(test_effect_button,0,11,3,1);
+	effect_create_grid.attach(center_1,2,10,1,1);
+	effect_create_grid.attach(center_2,3,10,1,1);
+	effect_create_grid.attach(test_effect_button,0,11,4,1);
 		align_all();
 	this->chosen == 1;
 }
