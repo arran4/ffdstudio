@@ -60,6 +60,7 @@ cout << "Converted value: " << sdlValue << endl;
 			case 1:
 				cout << "call 1: " << effect_data.get_direction_1() << endl;
  				effect.periodic.direction.dir[1] = effect_data.get_direction_1(); // Force comes from north at 180 degrees
+				// fallthrough
 			default:
 				cout << "call 2: " << effect_data.get_direction_0() << endl;
 		 		effect.periodic.direction.dir[0] = effect_data.get_direction_0(); // Force comes from north at 180 degrees
@@ -83,6 +84,7 @@ cout << "Converted value: " << sdlValue << endl;
 			case 1:
 				cout << "call 1: " << effect_data.get_direction_1() << endl;
  				effect.ramp.direction.dir[1] = effect_data.get_direction_1(); // Force comes from north at 180 degrees
+				// fallthrough
 			default:
 				cout << "call 2: " << effect_data.get_direction_0() << endl;
 		 		effect.ramp.direction.dir[0] = effect_data.get_direction_0(); // Force comes from north at 180 degrees
@@ -91,6 +93,8 @@ cout << "Converted value: " << sdlValue << endl;
 	 	effect.ramp.length = effect_data.get_length(); // 3 seconds long
  		effect.ramp.attack_length = effect_data.get_attack_length(); // 1000 = Takes 1 second to get max strength
 		effect.ramp.fade_length = effect_data.get_fade_length(); // 1000 = Takes 1 second to fade away
+		effect.ramp.start = effect_data.get_start_strength();
+		effect.ramp.end = effect_data.get_end_strength();
 	 break;
  	case leftright:
 		cout << "Left/Right" << endl;
@@ -109,6 +113,7 @@ cout << "Converted value: " << sdlValue << endl;
 			case 1:
 				cout << "call 1: " << effect_data.get_direction_1() << endl;
  				effect.condition.direction.dir[1] = effect_data.get_direction_1(); // Force comes from north at 180 degrees
+				// fallthrough
 			default:
 				cout << "call 2: " << effect_data.get_direction_0() << endl;
 		 		effect.condition.direction.dir[0] = effect_data.get_direction_0(); // Force comes from north at 180 degrees
@@ -116,29 +121,27 @@ cout << "Converted value: " << sdlValue << endl;
 		}
 	 	effect.condition.length = effect_data.get_length(); // 3 seconds long
 		effect.condition.delay = effect_data.get_delay();
-/*		switch(axes_enabled){
-			case 2:
-				effect.condition.right_sat[2] = effect_data.get_right_sat_2();
-				effect.condition.left_sat[2] = effect_data.get_left_sat_2();
-				effect.condition.right_coeff[2] = effect_data.get_right_coeff_2();
-				effect.condition.left_coeff[2] = effect_data.get_left_coeff_2();
-				effect.condition.deadband[2] = effect_data.get_deadband_2();
-				effect.condition.center[2] = effect_data.get_center_2();
-			case 1:
-				effect.condition.right_sat[1] = effect_data.get_right_sat_1();
-				effect.condition.left_sat[1] = effect_data.get_left_sat_1();
-				effect.condition.right_coeff[1] = effect_data.get_right_coeff_1();
-				effect.condition.left_coeff[1] = effect_data.get_left_coeff_1();
-				effect.condition.deadband[1] = effect_data.get_deadband_1();
-				effect.condition.center[1] = effect_data.get_center_1();
-			default:
-				effect.condition.right_sat[0] = effect_data.get_right_sat_0();
-				effect.condition.left_sat[0] = effect_data.get_left_sat_0();
-				effect.condition.right_coeff[0] = effect_data.get_right_coeff_0();
-				effect.condition.left_coeff[0] = effect_data.get_left_coeff_0();
-				effect.condition.deadband[0] = effect_data.get_deadband_0();
-				effect.condition.center[0] = effect_data.get_center_0();
-		}*/
+
+		effect.condition.right_sat[2] = effect_data.get_right_sat_2();
+		effect.condition.left_sat[2] = effect_data.get_left_sat_2();
+		effect.condition.right_coeff[2] = effect_data.get_right_coeff_2();
+		effect.condition.left_coeff[2] = effect_data.get_left_coeff_2();
+		effect.condition.deadband[2] = effect_data.get_deadband_2();
+		effect.condition.center[2] = effect_data.get_center_2();
+
+		effect.condition.right_sat[1] = effect_data.get_right_sat_1();
+		effect.condition.left_sat[1] = effect_data.get_left_sat_1();
+		effect.condition.right_coeff[1] = effect_data.get_right_coeff_1();
+		effect.condition.left_coeff[1] = effect_data.get_left_coeff_1();
+		effect.condition.deadband[1] = effect_data.get_deadband_1();
+		effect.condition.center[1] = effect_data.get_center_1();
+
+		effect.condition.right_sat[0] = effect_data.get_right_sat_0();
+		effect.condition.left_sat[0] = effect_data.get_left_sat_0();
+		effect.condition.right_coeff[0] = effect_data.get_right_coeff_0();
+		effect.condition.left_coeff[0] = effect_data.get_left_coeff_0();
+		effect.condition.deadband[0] = effect_data.get_deadband_0();
+		effect.condition.center[0] = effect_data.get_center_0();
 	 break;
  	case custom:
 		 cout << "Custom" << endl;
@@ -149,6 +152,7 @@ cout << "Converted value: " << sdlValue << endl;
 			case 1:
 				cout << "call 1: " << effect_data.get_direction_1() << endl;
  				effect.custom.direction.dir[1] = effect_data.get_direction_1(); // Force comes from north at 180 degrees
+				// fallthrough
 			default:
 				cout << "call 2: " << effect_data.get_direction_0() << endl;
 		 		effect.custom.direction.dir[0] = effect_data.get_direction_0(); // Force comes from north at 180 degrees
@@ -167,6 +171,7 @@ cout << "Converted value: " << sdlValue << endl;
 			case 1:
 				cout << "call 1: " << effect_data.get_direction_1() << endl;
  				effect.constant.direction.dir[1] = effect_data.get_direction_1(); // Force comes from north at 180 degrees
+				// fallthrough
 			default:
 				cout << "call 2: " << effect_data.get_direction_0() << endl;
 		 		effect.constant.direction.dir[0] = effect_data.get_direction_0(); // Force comes from north at 180 degrees
@@ -178,6 +183,7 @@ cout << "Converted value: " << sdlValue << endl;
  		effect.constant.attack_level = effect_data.get_attack_level(); // 1000 = Takes 1 second to get max strength
 		effect.constant.fade_length = effect_data.get_fade_length(); // 1000 = Takes 1 second to fade away
 		effect.constant.fade_level = effect_data.get_fade_level(); // 1000 = Takes 1 second to fade away
+		effect.constant.level = effect_data.get_level();
 	 break;
  }
 
