@@ -721,6 +721,9 @@ void FFDWindow::update_variables()
 	this->effect.set_attack_level(int(attack_lvl.get_value()));
 	this->effect.set_fade_length(int(fade.get_value()));
 	this->effect.set_fade_level(int(fade_lvl.get_value()));
+	this->effect.set_level(int(level.get_value()));
+	this->effect.set_start_strength(int(start_strength.get_value()));
+	this->effect.set_end_strength(int(end_strength.get_value()));
 }
 
 void FFDWindow::on_file_open_response(int response_id, Gtk::FileChooserDialog* dialog) 

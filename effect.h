@@ -45,6 +45,9 @@ short unsigned int attack_length;
 short unsigned int attack_level;
 short unsigned int fade_length;
 short unsigned int fade_level;
+short signed int level;
+short signed int start_strength;
+short signed int end_strength;
 //short unsigned int* data should contain channels*
 //short unsigned int8 channels
 
@@ -89,6 +92,9 @@ public:
 	void set_attack_level(short unsigned int attack_level){this->attack_level = attack_level;}
 	void set_fade_length(short unsigned int fade_length){this->fade_length = fade_length;}
 	void set_fade_level(short unsigned int fade_level){this->fade_level = fade_level;}
+	void set_level(short signed int level){this->level = level;}
+	void set_start_strength(short signed int start_strength){this->start_strength = start_strength;}
+	void set_end_strength(short signed int end_strength){this->end_strength = end_strength;}
 
 	string get_effect_name(void){ return effect_name; }
 	unsigned int get_type(void){ return type;}
@@ -130,5 +136,8 @@ public:
 	short unsigned int get_attack_level(void){return attack_level;}
 	short unsigned int get_fade_length(void){return fade_length;}
 	short unsigned int get_fade_level(void){return fade_level;}
+	short signed int get_level(void){return level;}
+	short signed int get_start_strength(void){return start_strength;}
+	short signed int get_end_strength(void){return end_strength;}
 };
 #endif //EFFECT
